@@ -7,18 +7,21 @@ Rectangle {
     // Estado de la isla
     property bool expanded: false
 
-    // Dimensiones según el estado
+    // Estado del reproductor
+    property bool playing: false
+
     width: expanded ? 360 : 180
     height: expanded ? 120 : 48
 
     radius: expanded ? 28 : 24
 
     color: "#111111"
-
     border.width: 1
     border.color: "#292929"
 
-    // Animación del ancho
+    clip: true
+
+    // Animaciones del contenedor
     Behavior on width {
         NumberAnimation {
             duration: 350
@@ -26,7 +29,6 @@ Rectangle {
         }
     }
 
-    // Animación de la altura
     Behavior on height {
         NumberAnimation {
             duration: 350
@@ -34,7 +36,6 @@ Rectangle {
         }
     }
 
-    // Animación de las esquinas
     Behavior on radius {
         NumberAnimation {
             duration: 350
@@ -42,23 +43,7 @@ Rectangle {
         }
     }
 
-    // Texto de la isla
-    Text {
-        anchors.centerIn: parent
-
-        text: "KDE Island"
-        color: "white"
-
-        opacity: island.expanded ? 1 : 0
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 200
-            }
-        }
-    }
-
-    // Detectar clics
+    // Detectar clics para expandir y contraer
     MouseArea {
         anchors.fill: parent
 
@@ -66,4 +51,56 @@ Rectangle {
             island.expanded = !island.expanded
         }
     }
+
+    // Contenido del estado compacto
+    Row {
+        anchors.centerIn: parent
+        spacing: 8
+
+        opacity: island.expanded ? 0 : 1
+
+        Behavior on opacity {
+            NumberAnimation { duration: 150 }
+        }
+
+        Rectangle {
+            width: 7
+            height: 7
+            radius: 4
+            color: "#55D68B"
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
+        Text {
+            text: "KDE Island"
+            color: "white"
+            font.pixelSize: 13
+            anchors.verticalCenter: parent.verticalCenter
+        }
+    }
+
+
+    // Reproductor multimedia
+    MediaPlayer {
+        anchors.fill: parent
+        anchors.margins: 18
+
+        opacity: island.expanded ? 1 : 0
+        enabled: island.expanded
+
+        playing: island.playing
+
+        onTogglePlayback: {
+            island.playing = !island.playing
+        }
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 250
+            }
+        }
+    }
+
+
+    
 }

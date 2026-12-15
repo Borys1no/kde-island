@@ -21,12 +21,13 @@ qt_add_qml_module(kde-island
     URI KdeIsland
     VERSION 1.0
     QML_FILES
-        qml/Main.qml
-        qml/components/Island.qml
+    qml/Main.qml
+    qml/components/Island.qml
+    qml/components/MediaPlayer.qml
 )
 
 target_link_libraries(kde-island
     PRIVATE
-        Qt6::Quick
-        Qt6::Qml
+    Qt6::Quick
+    Qt6::Qml
 )
