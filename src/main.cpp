@@ -1,19 +1,26 @@
+
 #include <QGuiApplication>
-#include <QQuickView>
-#include <QColor>
+#include <QQmlApplicationEngine>
+#include <QCoreApplication>
+#include <QObject>
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
-    QQuickView window;
+    QQmlApplicationEngine engine;
 
-    window.setTitle("KDE Island");
-    window.setColor(QColor("#111111"));
-    window.setWidth(600);
-    window.setHeight(400);
+    QObject::connect(
+        &engine,
+        &QQmlApplicationEngine::objectCreationFailed,
+        &app,
+        []() {
+            QCoreApplication::exit(-1);
+        },
+        Qt::QueuedConnection
+    );
 
-    window.show();
+    engine.loadFromModule("KdeIsland", "Main");
 
     return app.exec();
 }
