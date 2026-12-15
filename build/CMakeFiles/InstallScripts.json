@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/boryscereceda/kde-island/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

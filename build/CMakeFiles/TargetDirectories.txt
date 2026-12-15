@@ -1,0 +1,6 @@
+/home/boryscereceda/kde-island/build/CMakeFiles/kde-island.dir
+/home/boryscereceda/kde-island/build/CMakeFiles/kde-island_qmlimportscan.dir
+/home/boryscereceda/kde-island/build/CMakeFiles/edit_cache.dir
+/home/boryscereceda/kde-island/build/CMakeFiles/rebuild_cache.dir
+/home/boryscereceda/kde-island/build/CMakeFiles/kde-island_autogen_timestamp_deps.dir
+/home/boryscereceda/kde-island/build/CMakeFiles/kde-island_autogen.dir
