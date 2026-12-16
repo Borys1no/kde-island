@@ -1,5 +1,7 @@
 
 #include "WindowState.h"
+#include <QDBusError>
+#include <QDebug>
 
 WindowState::WindowState(QObject *parent) : QObject(parent) {}
 
@@ -22,12 +24,17 @@ bool WindowState::registerDBus() {
   }
 
   if (!bus.registerService("org.kde.KdeIsland")) {
+    qWarning() << "Error registrando servicio D-Bus:" << bus.lastError().name()
+               << bus.lastError().message();
     return false;
   }
 
   if (!bus.registerObject("/KdeIsland", this,
                           QDBusConnection::ExportAllSlots |
                               QDBusConnection::ExportAllProperties)) {
+    qWarning() << "Error registrando objeto D-Bus:" << bus.lastError().name()
+               << bus.lastError().message();
+
     bus.unregisterService("org.kde.KdeIsland");
     return false;
   }

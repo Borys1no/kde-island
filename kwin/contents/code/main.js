@@ -30,6 +30,38 @@ function getBlockedState() {
       return maximized || fullscreen;
 }
 
+function positionIsland(window) {
+      if (!window) {
+            return;
+      }
+
+
+
+      if (window.caption.indexOf("KDE Island") === -1) {
+            return;
+      }
+
+      var area = workspace.clientArea(KWin.PlacementArea, window);
+
+      var x = area.x + (area.width - window.width) / 2;
+      var y = area.y + 8;
+
+      // Evitar cambios de geometría innecesarios.
+      if (Math.abs(window.x - x) < 1 &&
+            Math.abs(window.y - y) < 1) {
+            return;
+      }
+
+      window.frameGeometry = {
+            x: x,
+            y: y,
+            width: window.width,
+            height: window.height
+      };
+
+      print("KDE Island: posición actualizada.");
+}
+
 function updateIsland() {
       var blocked = getBlockedState();
 
@@ -60,6 +92,14 @@ function trackWindow(window) {
 
       window.maximizedChanged.connect(updateIsland);
       window.fullScreenChanged.connect(updateIsland);
+
+      // Mantener KDE Island centrada al cambiar su tamaño.
+      window.frameGeometryChanged.connect(function () {
+            positionIsland(window);
+      });
+
+      // Posicionar la ventana al detectarla.
+      positionIsland(window);
 }
 
 function untrackWindow(window) {

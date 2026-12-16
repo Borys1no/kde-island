@@ -1,4 +1,3 @@
-
 import QtQuick
 import QtQuick.Window
 import KdeIsland
@@ -6,17 +5,21 @@ import KdeIsland
 Window {
     id: root
 
-    width: 800
-    height: 600
+    width: island.width
+    height: island.height
 
     visible: !windowState.blocked
     title: "KDE Island"
 
-    color: "#252525"
+    color: "transparent"
+
+    flags: Qt.FramelessWindowHint |
+           Qt.WindowStaysOnTopHint |
+           Qt.Tool
 
     Island {
-    anchors.horizontalCenter: parent.horizontalCenter
-    anchors.top: parent.top
-    anchors.topMargin: 20
-}
+        id: island
+
+        anchors.centerIn: parent
+    }
 }
