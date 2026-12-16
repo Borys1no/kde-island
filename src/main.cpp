@@ -1,26 +1,31 @@
 
-#include <QGuiApplication>
-#include <QQmlApplicationEngine>
 #include <QCoreApplication>
+#include <QDebug>
+#include <QGuiApplication>
 #include <QObject>
+#include <QQmlApplicationEngine>
 
-int main(int argc, char *argv[])
-{
-    QGuiApplication app(argc, argv);
+#include "core/WindowState.h"
 
-    QQmlApplicationEngine engine;
+int main(int argc, char *argv[]) {
+  QGuiApplication app(argc, argv);
 
-    QObject::connect(
-        &engine,
-        &QQmlApplicationEngine::objectCreationFailed,
-        &app,
-        []() {
-            QCoreApplication::exit(-1);
-        },
-        Qt::QueuedConnection
-    );
+  // Estado de las ventanas e integración D-Bus
+  WindowState windowState;
 
-    engine.loadFromModule("KdeIsland", "Main");
+  if (!windowState.registerDBus()) {
+    qWarning() << "No se pudo registrar el servicio D-Bus de KDE Island";
+  } else {
+    qDebug() << "Servicio D-Bus de KDE Island registrado correctamente";
+  }
 
-    return app.exec();
+  QQmlApplicationEngine engine;
+
+  QObject::connect(
+      &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
+      []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
+
+  engine.loadFromModule("KdeIsland", "Main");
+
+  return app.exec();
 }
