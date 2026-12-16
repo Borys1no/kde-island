@@ -9,7 +9,7 @@ Window {
     width: 800
     height: 600
 
-    visible: true
+    visible: !windowState.blocked
     title: "KDE Island"
 
     color: "#252525"

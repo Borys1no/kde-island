@@ -7,6 +7,8 @@
 
 #include "core/WindowState.h"
 
+#include <QQmlContext>
+
 int main(int argc, char *argv[]) {
   QGuiApplication app(argc, argv);
 
@@ -20,6 +22,7 @@ int main(int argc, char *argv[]) {
   }
 
   QQmlApplicationEngine engine;
+  engine.rootContext()->setContextProperty("windowState", &windowState);
 
   QObject::connect(
       &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
