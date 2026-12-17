@@ -40,6 +40,7 @@ function positionIsland(window) {
       if (window.caption.indexOf("KDE Island") === -1) {
             return;
       }
+      window.skipTaskbar = true;
 
       var area = workspace.clientArea(KWin.PlacementArea, window);
 
