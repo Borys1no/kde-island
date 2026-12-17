@@ -1,0 +1,18 @@
+{
+      "KPlugin": {
+            "Name": "KDE Island Window Monitor",
+            "Description": "Detects maximized and fullscreen windows for KDE Island",
+            "Icon": "preferences-system-windows",
+            "Authors": [
+                  {
+                        "Name": "KDE Island Contributors"
+                  }
+            ],
+            "Id": "kde-island-window-monitor",
+            "Version": "0.1.0",
+            "License": "GPL-3.0-or-later"
+      },
+      "X-Plasma-API": "javascript",
+      "X-Plasma-MainScript": "code/main.js",
+      "KPackageStructure": "KWin/Script"
+}

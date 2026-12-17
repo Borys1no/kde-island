@@ -1,19 +1,42 @@
+
+#include <QCoreApplication>
+#include <QDebug>
 #include <QGuiApplication>
-#include <QQuickView>
-#include <QColor>
+#include <QObject>
+#include <QQmlApplicationEngine>
 
-int main(int argc, char *argv[])
-{
-    QGuiApplication app(argc, argv);
+#include "core/WindowState.h"
 
-    QQuickView window;
+#include "core/NotificationReceiver.h"
+#include <QQmlContext>
 
-    window.setTitle("KDE Island");
-    window.setColor(QColor("#111111"));
-    window.setWidth(600);
-    window.setHeight(400);
+int main(int argc, char *argv[]) {
+  QGuiApplication app(argc, argv);
 
-    window.show();
+  // Estado de las ventanas e integración D-Bus
+  WindowState windowState;
 
-    return app.exec();
+  if (!windowState.registerDBus()) {
+    qWarning() << "No se pudo registrar el servicio D-Bus de KDE Island";
+  } else {
+    qDebug() << "Servicio D-Bus de KDE Island registrado correctamente";
+  }
+
+  NotificationReceiver notificationReceiver;
+
+  if (!notificationReceiver.registerWatcher()) {
+    qWarning() << "No se pudo registrar el observador de notificaciones";
+  }
+
+  QQmlApplicationEngine engine;
+  engine.rootContext()->setContextProperty("windowState", &windowState);
+  engine.rootContext()->setContextProperty("notificationReceiver", &notificationReceiver);
+
+  QObject::connect(
+      &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
+      []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
+
+  engine.loadFromModule("KdeIsland", "Main");
+
+  return app.exec();
 }
