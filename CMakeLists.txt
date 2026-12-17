@@ -19,6 +19,8 @@ qt_add_executable(kde-island
     src/main.cpp
     src/core/WindowState.cpp
     src/core/WindowState.h
+    src/core/NotificationReceiver.cpp
+    src/core/NotificationReceiver.h
 )
 
 qt_add_qml_module(kde-island

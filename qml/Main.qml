@@ -13,13 +13,29 @@ Window {
 
     color: "transparent"
 
-    flags: Qt.FramelessWindowHint |
-           Qt.WindowStaysOnTopHint |
-           Qt.Tool
+    flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
 
     Island {
         id: island
 
         anchors.centerIn: parent
+    }
+    Connections {
+        target: notificationReceiver
+
+        function onNotificationReceived(appName, summary, body) {
+            if (!island.hasNotification) {
+                island.previousExpanded = island.expanded;
+            }
+
+            island.notificationApp = appName;
+            island.notificationSummary = summary;
+            island.notificationBody = body;
+
+            island.hasNotification = true;
+            island.expanded = true;
+
+            island.restartNotificationTimer();
+        }
     }
 }

@@ -7,6 +7,7 @@
 
 #include "core/WindowState.h"
 
+#include "core/NotificationReceiver.h"
 #include <QQmlContext>
 
 int main(int argc, char *argv[]) {
@@ -21,8 +22,15 @@ int main(int argc, char *argv[]) {
     qDebug() << "Servicio D-Bus de KDE Island registrado correctamente";
   }
 
+  NotificationReceiver notificationReceiver;
+
+  if (!notificationReceiver.registerWatcher()) {
+    qWarning() << "No se pudo registrar el observador de notificaciones";
+  }
+
   QQmlApplicationEngine engine;
   engine.rootContext()->setContextProperty("windowState", &windowState);
+  engine.rootContext()->setContextProperty("notificationReceiver", &notificationReceiver);
 
   QObject::connect(
       &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
