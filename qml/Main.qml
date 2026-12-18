@@ -8,7 +8,7 @@ Window {
     width: island.width
     height: island.height
 
-    visible: !windowState.blocked
+    visible: !windowState.blocked || island.hasNotification
     title: "KDE Island"
 
     color: "transparent"
@@ -24,6 +24,7 @@ Window {
         target: notificationReceiver
 
         function onNotificationReceived(appName, summary, body) {
+            root.raise();
             if (!island.hasNotification) {
                 island.previousExpanded = island.expanded;
             }

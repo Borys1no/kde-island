@@ -6,9 +6,7 @@
 
 NotificationReceiver::NotificationReceiver(QObject *parent) : QObject(parent) {}
 
-NotificationReceiver::~NotificationReceiver() {
-  unregisterWatcher();
-}
+NotificationReceiver::~NotificationReceiver() { unregisterWatcher(); }
 
 bool NotificationReceiver::registerWatcher() {
   if (m_registered) {
@@ -24,9 +22,11 @@ bool NotificationReceiver::registerWatcher() {
 
   if (!bus.registerObject(QStringLiteral("/NotificationWatcher"),
                           QStringLiteral("org.kde.NotificationWatcher"), this,
-                          QDBusConnection::ExportAllSlots)) {
-    qWarning() << "NotificationReceiver: no se pudo exportar /NotificationWatcher:"
-               << bus.lastError().message();
+                          QDBusConnection::ExportAllSlots |
+                              QDBusConnection::ExportAllSignals)) {
+    qWarning()
+        << "NotificationReceiver: no se pudo exportar /NotificationWatcher:"
+        << bus.lastError().message();
     return false;
   }
 
@@ -36,11 +36,13 @@ bool NotificationReceiver::registerWatcher() {
       QStringLiteral("org.kde.NotificationManager"),
       QStringLiteral("RegisterWatcher"));
 
-  // NoBlock: igual que libnotificationmanager; evita bloqueo antes del event loop.
+  // NoBlock: igual que libnotificationmanager; evita bloqueo antes del event
+  // loop.
   bus.call(message, QDBus::NoBlock);
 
   m_registered = true;
-  qInfo() << "NotificationReceiver: watcher registrado (org.kde.NotificationWatcher).";
+  qInfo() << "NotificationReceiver: watcher registrado "
+             "(org.kde.NotificationWatcher).";
   return true;
 }
 
@@ -76,8 +78,8 @@ void NotificationReceiver::Notify(uint id, const QString &appName,
   Q_UNUSED(hints);
   Q_UNUSED(timeout);
 
-  qInfo() << "NotificationReceiver: notificación recibida de" << appName
-          << ":" << summary << "-" << body;
+  qInfo() << "NotificationReceiver: notificación recibida de" << appName << ":"
+          << summary << "-" << body;
 
   emit notificationReceived(appName, summary, body);
 }

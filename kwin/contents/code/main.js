@@ -5,27 +5,30 @@
 // null significa que todavía no hemos enviado ninguno.
 var lastBlocked = null;
 
+var lastExternalWindow = null;
+
 // Ventanas que estamos observando.
 var trackedWindows = [];
 
 function getBlockedState() {
       var activeWindow = workspace.activeWindow;
 
-      // Si no hay ventana activa, mostramos la isla.
-      if (!activeWindow) {
+      // Si la ventana activa no es KDE Island, actualizar la referencia.
+      if (activeWindow &&
+            activeWindow.caption.indexOf("KDE Island") === -1) {
+            lastExternalWindow = activeWindow;
+      }
+
+      // Usar la última ventana externa conocida.
+      var window = lastExternalWindow;
+
+      // Si no hay ninguna ventana externa, mostramos la isla.
+      if (!window) {
             return false;
       }
 
-      // No ocultar KDE Island cuando ella misma está activa.
-      if (activeWindow.caption.indexOf("KDE Island") !== -1) {
-            return false;
-      }
-
-      // MaximizeFull = 3: maximizada horizontal y verticalmente.
-      var maximized = activeWindow.maximizeMode === 3;
-
-      // Pantalla completa.
-      var fullscreen = activeWindow.fullScreen;
+      var maximized = window.maximizeMode === 3;
+      var fullscreen = window.fullScreen;
 
       return maximized || fullscreen;
 }
@@ -99,6 +102,19 @@ function trackWindow(window) {
             positionIsland(window);
       });
 
+      // Reposicionar si Qt oculta y muestra la misma superficie.
+      // En Wayland con Qt 6.11 la superficie se recrea y llega windowAdded.
+      window.hiddenChanged.connect(function () {
+            if (!window.hidden) {
+                  positionIsland(window);
+            }
+      });
+
+      // El título puede llegar después de windowAdded.
+      window.captionChanged.connect(function () {
+            positionIsland(window);
+      });
+
       // Posicionar la ventana al detectarla.
       positionIsland(window);
 }
@@ -120,6 +136,10 @@ for (var i = 0; i < windows.length; i++) {
 
 // Observar ventanas nuevas y eliminadas.
 workspace.windowAdded.connect(function (window) {
+      if (window && window.caption.indexOf("KDE Island") !== -1) {
+            print("KDE Island: ventana detectada de nuevo.");
+      }
+
       trackWindow(window);
       updateIsland();
 });
@@ -131,6 +151,10 @@ workspace.windowRemoved.connect(function (window) {
 
 // Detectar cambios de ventana activa.
 workspace.windowActivated.connect(function (window) {
+      if (window && window.caption.indexOf("KDE Island") === -1) {
+            lastExternalWindow = window;
+      }
+
       updateIsland();
 });
 
