@@ -35,3 +35,5 @@ jobs:
 
       - name: Build KDE Island
         run: cmake --build build --parallel 2
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure

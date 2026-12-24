@@ -11,7 +11,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick Qml DBus)
+find_package(Qt6 REQUIRED COMPONENTS Quick Qml DBus Test)
 
 qt_standard_project_setup()
 
@@ -38,3 +38,19 @@ target_link_libraries(kde-island
     Qt6::Qml
     Qt6::DBus
 )
+
+enable_testing()
+
+qt_add_executable(tst_windowstate
+    tests/tst_windowstate.cpp
+    src/core/WindowState.cpp
+    src/core/WindowState.h
+)
+
+target_link_libraries(tst_windowstate
+    PRIVATE
+    Qt6::Test
+    Qt6::DBus
+)
+
+add_test(NAME tst_windowstate COMMAND tst_windowstate)
