@@ -1,20 +1,21 @@
-
 import QtQuick
 
 Item {
     id: player
 
-    // Estado recibido desde Island.qml
-    property bool playing: false
+    property string title: ""
+    property string artist: ""
+    property string playbackStatus: "Stopped"
+    property url artUrl: ""
 
-    // Avisar cuando se pulsa reproducción
-    signal togglePlayback()
+    signal togglePlayback
+    signal next
+    signal previous
 
     Row {
         anchors.fill: parent
         spacing: 14
 
-        // Portada ficticia
         Rectangle {
             width: 64
             height: 64
@@ -23,22 +24,29 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
 
+            Image {
+                anchors.fill: parent
+                source: player.artUrl
+                fillMode: Image.PreserveAspectCrop
+                visible: status === Image.Ready
+            }
+
             Text {
                 anchors.centerIn: parent
                 text: "♫"
                 color: "white"
                 font.pixelSize: 30
+                visible: !player.artUrl.toString() || parent.children[0].status !== Image.Ready
             }
         }
 
-        // Información musical
         Column {
             width: 145
             anchors.verticalCenter: parent.verticalCenter
             spacing: 6
 
             Text {
-                text: "Midnight City"
+                text: player.title || "Sin reproducción"
                 color: "white"
                 font.pixelSize: 14
                 font.bold: true
@@ -47,27 +55,14 @@ Item {
             }
 
             Text {
-                text: "M83"
+                text: player.artist || "Reproductor multimedia"
                 color: "#A0A0A0"
                 font.pixelSize: 12
-            }
-
-            Rectangle {
+                elide: Text.ElideRight
                 width: parent.width
-                height: 3
-                radius: 2
-                color: "#444444"
-
-                Rectangle {
-                    width: parent.width * 0.38
-                    height: parent.height
-                    radius: 2
-                    color: "#55D68B"
-                }
             }
         }
 
-        // Botón de reproducción
         Rectangle {
             width: 36
             height: 36
@@ -78,7 +73,7 @@ Item {
 
             Text {
                 anchors.centerIn: parent
-                text: player.playing ? "Ⅱ" : "▶"
+                text: player.playbackStatus === "Playing" ? "Ⅱ" : "▶"
                 color: "white"
                 font.pixelSize: 16
             }
