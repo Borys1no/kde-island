@@ -152,11 +152,14 @@ Rectangle {
         opacity: island.expanded && !island.hasNotification ? 1 : 0
         enabled: island.expanded && !island.hasNotification
 
-        playing: island.playing
+        title: mediaPlayer.title
+        artist: mediaPlayer.artist
+        playbackStatus: mediaPlayer.playbackStatus
+        artUrl: mediaPlayer.artUrl
 
-        onTogglePlayback: {
-            island.playing = !island.playing;
-        }
+        onTogglePlayback: mediaPlayer.playPause()
+        onNext: mediaPlayer.next()
+        onPrevious: mediaPlayer.previous()
 
         Behavior on opacity {
             NumberAnimation {

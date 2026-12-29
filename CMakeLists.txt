@@ -21,6 +21,8 @@ qt_add_executable(kde-island
     src/core/WindowState.h
     src/core/NotificationReceiver.cpp
     src/core/NotificationReceiver.h
+    src/core/MediaPlayer.cpp
+    src/core/MediaPlayer.h
 )
 
 qt_add_qml_module(kde-island
@@ -54,3 +56,23 @@ target_link_libraries(tst_windowstate
 )
 
 add_test(NAME tst_windowstate COMMAND tst_windowstate)
+
+qt_add_executable(tst_mediaplayer
+    tests/tst_mediaplayer.cpp
+    src/core/MediaPlayer.cpp
+    src/core/MediaPlayer.h
+)
+
+target_link_libraries(tst_mediaplayer
+    PRIVATE
+    Qt6::Test
+    Qt6::DBus
+)
+
+find_program(DBUS_RUN_SESSION_EXECUTABLE dbus-run-session)
+if(DBUS_RUN_SESSION_EXECUTABLE)
+    add_test(NAME tst_mediaplayer
+        COMMAND ${DBUS_RUN_SESSION_EXECUTABLE} -- $<TARGET_FILE:tst_mediaplayer>)
+else()
+    add_test(NAME tst_mediaplayer COMMAND tst_mediaplayer)
+endif()

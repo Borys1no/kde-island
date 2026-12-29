@@ -10,6 +10,8 @@
 #include "core/NotificationReceiver.h"
 #include <QQmlContext>
 
+#include "core/MediaPlayer.h"
+
 int main(int argc, char *argv[]) {
   QGuiApplication app(argc, argv);
 
@@ -24,13 +26,17 @@ int main(int argc, char *argv[]) {
 
   NotificationReceiver notificationReceiver;
 
+  MediaPlayer mediaPlayer;
+
   if (!notificationReceiver.registerWatcher()) {
     qWarning() << "No se pudo registrar el observador de notificaciones";
   }
 
   QQmlApplicationEngine engine;
   engine.rootContext()->setContextProperty("windowState", &windowState);
-  engine.rootContext()->setContextProperty("notificationReceiver", &notificationReceiver);
+  engine.rootContext()->setContextProperty("notificationReceiver",
+                                           &notificationReceiver);
+  engine.rootContext()->setContextProperty("mediaPlayer", &mediaPlayer);
 
   QObject::connect(
       &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
